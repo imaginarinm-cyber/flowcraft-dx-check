@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>製造業向け Microsoft vs Google 10年コスト診断</title>
+<style>
+body{
+  font-family: "Hiragino Kaku Gothic ProN", sans-serif;
+  margin:0;
+  background:#ffffff;
+  color:#1a1a1a;
+}
+header{
+  background:#0f2b46;
+  color:white;
+  padding:40px 20px;
+  text-align:center;
+}
+h1{
+  margin:0;
+  font-size:28px;
+}
+.orange{color:#f28c28;}
+.container{
+  max-width:800px;
+  margin:40px auto;
+  padding:20px;
+}
+.card{
+  background:#f9f9f9;
+  padding:25px;
+  border-radius:8px;
+  margin-bottom:30px;
+}
+button{
+  background:#f28c28;
+  color:white;
+  border:none;
+  padding:12px 20px;
+  border-radius:6px;
+  cursor:pointer;
+  font-size:16px;
+}
+button:hover{opacity:0.9;}
+input, select{
+  width:100%;
+  padding:10px;
+  margin-bottom:15px;
+  border-radius:6px;
+  border:1px solid #ccc;
+}
+.result{
+  display:none;
+  background:#eef6ff;
+  padding:20px;
+  border-radius:8px;
+}
+footer{
+  background:#f5f5f5;
+  padding:30px;
+  text-align:center;
+}
+.small{
+  font-size:14px;
+  color:#555;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>製造業向け<br>
+<span class="orange">Microsoft vs Google</span><br>
+10年コスト診断</h1>
+<p>〜100名規模の製造業向け</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>30秒で診断</h2>
+
+<label>従業員数</label>
+<input type="number" id="employees" placeholder="例：50">
+
+<label>利用予定ライセンス数</label>
+<input type="number" id="licenses" placeholder="例：30">
+
+<label>現在の環境</label>
+<select id="environment">
+<option value="microsoft">Microsoft中心</option>
+<option value="google">Google中心</option>
+<option value="none">未導入／混在</option>
+</select>
+
+<button onclick="calculate()">診断する</button>
+</div>
+
+<div class="result" id="resultBox">
+<h2>診断結果</h2>
+<p id="costResult"></p>
+<p id="recommendation"></p>
+
+<br>
+<a href="https://flowcraft-public-9686356-51736.web.app">
+<button>無料Webヒアリングを予約する</button>
+</a>
+
+<p class="small">
+※差額よりも「活用できる環境かどうか」が重要です。
+御社に合う設計をご提案します。
+</p>
+</div>
+
+</div>
+
+<footer>
+<p><strong>FlowCraft</strong></p>
+<p>属人化を減らし、やさしい自動化へ。</p>
+<hr>
+<p><strong>採用にお困りの企業様へ</strong><br>
+採用キット（12万円）はこちら</p>
+<p><strong>小規模DX（15万円〜）</strong><br>
+まずは1業務改善から。</p>
+</footer>
+
+<script>
+function calculate(){
+  var employees = document.getElementById("employees").value;
+  var licenses = document.getElementById("licenses").value;
+
+  if(!employees || !licenses){
+    alert("入力してください");
+    return;
+  }
+
+  var yearlyDiff = licenses * 3000; 
+  var threeYear = yearlyDiff * 3;
+  var tenYear = yearlyDiff * 10;
+
+  document.getElementById("costResult").innerHTML =
+  "推定差額：<br>" +
+  "1年：約 " + yearlyDiff.toLocaleString() + " 円<br>" +
+  "3年：約 " + threeYear.toLocaleString() + " 円<br>" +
+  "10年：約 " + tenYear.toLocaleString() + " 円";
+
+  document.getElementById("recommendation").innerHTML =
+  "御社規模（〜100名）の場合、重要なのはライセンス差額よりも『現場適合』です。<br>" +
+  "属人化している業務から1つ改善することで、差額以上の効果が見込めます。";
+
+  document.getElementById("resultBox").style.display="block";
+}
+</script>
+
+</body>
+</html>
